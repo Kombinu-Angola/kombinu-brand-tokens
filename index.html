@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Kombinu Brand Tokens — Interactive Preview</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Rubik:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./tokens.css" />
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--surface);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: 15px;
+      line-height: 1.5;
+    }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 40px 24px 72px; }
+    .hero {
+      background: var(--surface-ink);
+      color: var(--on-primary);
+      border-radius: var(--radius-xl);
+      padding: 44px 40px 40px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 5px;
+      background: linear-gradient(90deg, var(--secondary-container) 0 190px, var(--primary-container) 190px 100%);
+    }
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #9ec0ff;
+      margin-bottom: 12px;
+    }
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(28px, 4vw, 44px);
+      line-height: 1.08;
+      font-weight: 800;
+      margin: 0 0 12px;
+    }
+    .hero p { margin: 0; color: #c0d3ff; max-width: 640px; font-size: 16px; }
+    .section { margin-top: 44px; }
+    .section h2 {
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--primary);
+      margin: 0 0 8px;
+    }
+    .section > p { margin: 0 0 20px; color: var(--on-surface-variant); }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 16px;
+    }
+    .swatch {
+      background: var(--surface-canvas);
+      border: 1.5px solid var(--border-cloud);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform var(--duration-card) var(--ease-out), box-shadow var(--duration-card) var(--ease-out);
+    }
+    .swatch:hover { transform: translateY(-2px); box-shadow: var(--shadow-elevation-2); }
+    .chip { height: 76px; border-bottom: 1px solid rgba(0,0,0,0.06); }
+    .meta { padding: 14px 16px; }
+    .token-name { font-weight: 700; font-size: 14px; color: var(--on-surface); }
+    .token-val { font-family: ui-monospace, Consolas, monospace; font-size: 12.5px; color: var(--on-surface-variant); margin-top: 2px; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
+    .k-btn {
+      font-family: var(--font-body);
+      font-size: 15px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      padding: 14px 24px;
+      border: none;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      transition: transform var(--duration-press) var(--ease-out), box-shadow var(--duration-press) var(--ease-out);
+    }
+    .k-btn:active { transform: translateY(4px); box-shadow: none !important; }
+    .k-btn-primary { background: var(--primary-container); color: var(--on-primary); box-shadow: var(--shadow-3d-primary); }
+    .k-btn-secondary { background: var(--surface-soft); color: var(--primary); border: 1.5px solid var(--border-cloud); box-shadow: var(--shadow-3d-secondary); }
+    .k-btn-success { background: var(--feedback-success); color: var(--surface-ink); box-shadow: var(--shadow-3d-success); }
+    .k-btn-error { background: var(--feedback-error); color: var(--on-primary); box-shadow: var(--shadow-3d-error); }
+    .ink-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+    .ink-card {
+      background: var(--surface-canvas);
+      border: 1.5px solid var(--border-cloud);
+      border-radius: var(--radius-md);
+      padding: 16px;
+    }
+    .ink-sample { font-weight: 700; font-size: 16px; margin-bottom: 6px; }
+    .pill {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: var(--radius-full);
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--primary-fixed);
+      color: var(--on-primary-fixed);
+      text-transform: lowercase;
+    }
+    .toast {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      background: var(--surface-ink);
+      color: var(--on-primary);
+      padding: 10px 16px;
+      border-radius: var(--radius-md);
+      font-size: 13px;
+      font-weight: 700;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 180ms var(--ease-out), transform 180ms var(--ease-out);
+      pointer-events: none;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+    footer {
+      margin-top: 56px;
+      padding-top: 20px;
+      border-top: 1px solid var(--outline-variant);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      color: var(--on-surface-variant);
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <section class="hero">
+      <div class="eyebrow">Kombinu Design System · Public Tokens</div>
+      <h1>Kombinu Brand Tokens</h1>
+      <p>Official color tokens, WCAG AA <code>-ink</code> text pairings, typography scale, tactile 3D button offsets, and motion curves shared by Kombinu Angola.</p>
+    </section>
+
+    <section class="section">
+      <h2>Core Palette</h2>
+      <p>Click any swatch to copy its CSS custom property to the clipboard.</p>
+      <div class="grid" id="coreGrid"></div>
+    </section>
+
+    <section class="section">
+      <h2>Tactile 3D Buttons</h2>
+      <p>Solid 4px bottom shadow removed on press (<code>translateY(4px)</code> over <code>100ms</code>).</p>
+      <div class="btn-row">
+        <button class="k-btn k-btn-primary" type="button">CONTINUAR</button>
+        <button class="k-btn k-btn-secondary" type="button">REVER MATÉRIA</button>
+        <button class="k-btn k-btn-success" type="button">VERIFICAR</button>
+        <button class="k-btn k-btn-error" type="button">REPETIR</button>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>WCAG AA <code>-ink</code> Text Pairings</h2>
+      <p>Small text and icons under 24px on white or warm off-white grounds use paired <code>-ink</code> tokens.</p>
+      <div class="ink-grid">
+        <div class="ink-card">
+          <div class="ink-sample" style="color: var(--brand-sunbeam-ink)">--brand-sunbeam-ink (#8a7300)</div>
+          <span class="pill">yellow text on light</span>
+        </div>
+        <div class="ink-card">
+          <div class="ink-sample" style="color: var(--brand-sky-ink)">--brand-sky-ink (#077cb3)</div>
+          <span class="pill">sky text &amp; focus ring</span>
+        </div>
+        <div class="ink-card">
+          <div class="ink-sample" style="color: var(--feedback-success-ink)">--feedback-success-ink (#398501)</div>
+          <span class="pill">correct answer on light</span>
+        </div>
+        <div class="ink-card">
+          <div class="ink-sample" style="color: var(--feedback-error-ink)">--feedback-error-ink (#eb0000)</div>
+          <span class="pill">validation error on light</span>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <span>Kombinu Angola · kombinu.com</span>
+      <span>Elevando o aprendizado, superando barreiras.</span>
+    </footer>
+  </main>
+  <div class="toast" id="toast">Copied</div>
+  <script>
+    const core = [
+      ["--primary", "#00418d", "Deep brand blue (text & links)"],
+      ["--primary-container", "#1658b3", "Primary brand ocean fill"],
+      ["--brand-ocean-shadow", "#0d3c88", "4px 3D button bottom offset"],
+      ["--secondary-container", "#fed400", "Energetic Yellow highlight"],
+      ["--surface-ink", "#0b1215", "High-impact dark hero surface"],
+      ["--surface-forest", "#163300", "High-trust dark green surface"],
+      ["--surface", "#fbf9f8", "Default warm page surface"],
+      ["--surface-canvas", "#ffffff", "Cards, inputs, navigation"]
+    ];
+    const grid = document.getElementById("coreGrid");
+    const toast = document.getElementById("toast");
+    let timer;
+    for (const [name, hex, role] of core) {
+      const card = document.createElement("div");
+      card.className = "swatch";
+      card.innerHTML = `<div class="chip" style="background:${hex}"></div><div class="meta"><div class="token-name">${name}</div><div class="token-val">${hex} · ${role}</div></div>`;
+      card.addEventListener("click", () => {
+        navigator.clipboard?.writeText(`var(${name})`).catch(() => {});
+        toast.textContent = `Copied var(${name})`;
+        toast.classList.add("show");
+        clearTimeout(timer);
+        timer = setTimeout(() => toast.classList.remove("show"), 1500);
+      });
+      grid.appendChild(card);
+    }
+  </script>
+</body>
+</html>

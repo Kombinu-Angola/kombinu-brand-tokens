@@ -1,0 +1,203 @@
+/* Kombinu — generated from tokens.json */
+:root, [data-theme="light"] {
+  --surface: #fbf9f8; /* Default page background (warm off-white). Body text uses on-surface / on-background here. */
+  --surface-dim: #dcd9d9; /* Dimmed surface tone for disabled or recessed areas. */
+  --surface-bright: #fbf9f8; /* Default page background (warm off-white). Body text uses on-surface / on-background here. */
+  --surface-container-lowest: #ffffff; /* Lowest surface tier: pure white for cards and inputs sitting on surface. */
+  --surface-container-low: #f5f3f2; /* Low container tier for grouped content on surface. */
+  --surface-container: #f0eded; /* Default container tier for grouped content on surface. */
+  --surface-container-high: #eae8e7; /* High container tier; neutral badge fill with on-surface-variant text. */
+  --surface-container-highest: #e4e2e1; /* Highest container tier; dividers, tracks and pressed-state fills. */
+  --on-surface: #1b1c1c; /* Primary text on surface, background and every surface-container tier. */
+  --on-surface-variant: #424752; /* Secondary text and icons on surface and surface-container tiers. */
+  --inverse-surface: #303030; /* Dark inverse surface for snackbars and tooltips; text on it is inverse-on-surface. */
+  --inverse-on-surface: #f3f0f0; /* Text on inverse-surface. */
+  --outline: #737783; /* Meaningful borders and icon strokes (4.5:1 on surface-canvas); locked trail segments. */
+  --outline-variant: #c2c6d4; /* Decorative dividers and hairlines; not for borders that carry meaning. */
+  --surface-tint: #1d5cb7; /* Tint applied to elevated surfaces in the Material tonal system. */
+  --primary: #00418d; /* Deep brand blue for text links, secondary-button labels and headlines on light grounds; on-primary text on top. */
+  --on-primary: #ffffff; /* Text and icons on primary. */
+  --primary-container: #1658b3; /* Filled brand blue: primary button fill, selected borders; on-primary-container text sits on it. */
+  --on-primary-container: #c0d3ff; /* Light-blue text on primary-container. */
+  --inverse-primary: #adc6ff; /* Primary tone for use on inverse-surface. */
+  --secondary: #705d00; /* Dark olive-gold for text on yellow and light grounds. */
+  --on-secondary: #ffffff; /* Text on secondary. */
+  --secondary-container: #fed400; /* Brand yellow (the Energetic Yellow): highlights, current-step markers, cover blocks. Text on it is on-secondary-container or surface-ink. */
+  --on-secondary-container: #6f5c00; /* Text on secondary-container (about 4.6:1). */
+  --tertiary: #004869; /* Deep cyan-blue accent for informational text on light grounds. */
+  --on-tertiary: #ffffff; /* Text on tertiary. */
+  --tertiary-container: #00618b; /* Mid cyan-blue fill; on-tertiary-container text sits on it. */
+  --on-tertiary-container: #a7d9ff; /* Light-blue text on tertiary-container. */
+  --error: #ba1a1a; /* Material error red for text and borders on light grounds; on-error text on top. */
+  --on-error: #ffffff; /* Text on error. */
+  --error-container: #ffdad6; /* Soft error fill behind on-error-container text. */
+  --on-error-container: #93000a; /* Text on error-container. */
+  --primary-fixed: #d8e2ff; /* Fixed light-blue tint; brand badge fill with on-primary-fixed text. */
+  --primary-fixed-dim: #adc6ff; /* Fixed light-blue tint; brand badge fill with on-primary-fixed text. */
+  --on-primary-fixed: #001a41; /* Text on primary-fixed tints. */
+  --on-primary-fixed-variant: #004493; /* Text on primary-fixed tints. */
+  --secondary-fixed: #ffe174; /* Fixed yellow tint; yellow badge fill with on-secondary-fixed text. */
+  --secondary-fixed-dim: #eac300; /* Fixed yellow tint; yellow badge fill with on-secondary-fixed text. */
+  --on-secondary-fixed: #221b00; /* Text on secondary-fixed tints. */
+  --on-secondary-fixed-variant: #554500; /* Text on secondary-fixed tints. */
+  --tertiary-fixed: #c8e6ff; /* Fixed sky tint; sky badge fill with on-tertiary-fixed text. */
+  --tertiary-fixed-dim: #88ceff; /* Fixed sky tint; sky badge fill with on-tertiary-fixed text. */
+  --on-tertiary-fixed: #001e2e; /* Text on tertiary-fixed tints. */
+  --on-tertiary-fixed-variant: #004c6e; /* Text on tertiary-fixed tints. */
+  --background: #fbf9f8; /* Default page background (warm off-white). Body text uses on-surface / on-background here. */
+  --on-background: #1b1c1c; /* Primary text on surface, background and every surface-container tier. */
+  --surface-variant: #e4e2e1; /* Highest container tier; dividers, tracks and pressed-state fills. */
+  --brand-ocean-shadow: #0d3c88; /* Darker shade of the brand blue: the 4px solid offset under primary 3D buttons. */
+  --brand-sunbeam-ink: #8a7300; /* Yellow-family ink for text or icons under 24px on light grounds (WCAG AA). */
+  --brand-sky-ink: #077cb3; /* Sky-blue ink for small text and icons on light grounds; also the focus ring colour (3:1+). */
+  --feedback-success: #58cc02; /* Correct-answer green: fills, success buttons (dark text on it), Data-Saver badge text on surface-forest. Never text on light grounds. */
+  --feedback-success-ink: #398501; /* Success text and icons on light grounds; 3D shadow of success buttons. */
+  --feedback-error: #ff4b4b; /* Validation red: fills and error buttons (dark text on it). Not for text on light grounds. */
+  --feedback-error-ink: #eb0000; /* Error text, icons and input borders on light grounds; 3D shadow of danger buttons. */
+  --feedback-streak: #ff9600; /* Streak / urgency orange: fills and flame marks. */
+  --feedback-streak-ink: #aa6400; /* Streak text and icons on light grounds. */
+  --feedback-gem: #a570ff; /* Gem / reward purple: gamification tier fills. */
+  --feedback-gem-ink: #8d4aff; /* Gem text and icons on light grounds. */
+  --feedback-achievement: #cc348d; /* Achievement magenta: achievement medals and highlights. */
+  --surface-canvas: #ffffff; /* Pure white canvas: cards, navbar, inputs. */
+  --surface-soft: #f7f7f7; /* Soft grey fill: secondary button and quiet sections on canvas. */
+  --surface-fog: #e8ebe6; /* Warm grey-green fog for tinted sections and cover relief. */
+  --surface-ink: #0b1215; /* Near-black for high-impact hero sections; white text on it. */
+  --surface-forest: #163300; /* Dark forest green for high-trust financial areas and the Data-Saver badge; feedback-success text on it. */
+  --surface-charcoal: #232424; /* Charcoal surface for dark footers and code panels; white text on it. */
+  --border-cloud: #e5e5e5; /* 2px card and navbar borders on surface-canvas; decorative, so not for borders that carry meaning alone. */
+  --text-secondary: #4b4b4b; /* Secondary text on surface-canvas and surface-soft (7:1). */
+  --text-tertiary: #757575; /* Tertiary text and captions on surface-canvas (4.6:1); on surface-soft it is 4.3:1 and misses AA, so use text-secondary there. */
+  --text-disabled: #afafaf; /* Disabled text only; exempt from contrast rules. */
+  --brand-ocean: var(--primary-container); /* Brand blue for main identity fills (primary button, selected border). */
+  --brand-sunbeam: var(--secondary-container); /* Brand yellow. */
+  --brand-sky: var(--tertiary-fixed-dim); /* Sky blue accent. */
+  --brand-vibrant-blue: #4c8af9; /* Vibrant blue (the deck's Azul Vibrante, principal colour) sampled from the pitch deck background; cover and marketing surfaces only. White text on it is under 4.5:1, use at 24px+ bold only. */
+  --brand-vibrant-blue-deep: #3674e3; /* Deeper stop of the deck's blue gradient, sampled; marketing surfaces only. */
+  --shadow-3d-primary: 0 4px 0 #0d3c88; /* Primary 3D button; removed on press (translateY 4px). */
+  --shadow-3d-secondary: 0 4px 0 #d4d4d4; /* Secondary (surface-soft) 3D button. */
+  --shadow-3d-success: 0 4px 0 #398501; /* Success 3D button (feedback-success-ink). */
+  --shadow-3d-error: 0 4px 0 #eb0000; /* Danger 3D button (feedback-error-ink). */
+  --shadow-elevation-1: 0 1px 2px rgba(27, 28, 28, 0.10); /* Whisper: standard cards on a canvas. */
+  --shadow-elevation-2: 0 4px 10px rgba(27, 28, 28, 0.12); /* Card hover lift. */
+  --shadow-elevation-4: 0 16px 48px rgba(27, 28, 28, 0.20); /* Modals and overlays: high spread, low opacity. */
+}
+:root {
+  --space-base: 4px; /* Base unit of the 4px grid; every gap is a multiple. */
+  --space-1: 4px; /* Icon-to-label gaps. */
+  --space-2: 8px; /* Tight gaps between related controls, pill padding. */
+  --space-4: 16px; /* Internal padding of cards and inputs; grid gutter on mobile. */
+  --space-6: 24px; /* Desktop gutter; gap between grouped blocks. */
+  --space-10: 40px; /* Default vertical margin between content blocks. */
+  --space-20: 80px; /* Separation of major landing-page sections. */
+  --gutter-mobile: 16px; /* Mobile grid gutter (4-column fluid grid). */
+  --gutter-desktop: 24px; /* Desktop grid gutter (12-column grid, 1280px max width). */
+  --margin-mobile: 16px; /* Mobile side margin. */
+  --radius-sm: 0.25rem; /* Small utilities: OTP input cells, decorative icons. */
+  --radius-default: 0.5rem; /* Default radius for small controls. */
+  --radius-md: 0.75rem; /* 12px: inputs, primary buttons, cards (standard 12-16px band). */
+  --radius-lg: 1rem; /* 16px: content cards and large buttons. */
+  --radius-xl: 1.5rem; /* 24px: hero panels, cover blocks. */
+  --radius-full: 9999px; /* Pill: status badges, tags, navigation tabs. */
+  --ease-out: cubic-bezier(0.23,1,0.32,1); /* Default: anything entering, exiting, or responding to a tap (buttons, cards, badges). */
+  --ease-in-out: cubic-bezier(0.77,0,0.175,1); /* Something already on screen moving from A to B (drawer content reflow, tab indicator). */
+  --ease-drawer: cubic-bezier(0.32,0.72,0,1); /* Sheets and drawers sliding from an edge. */
+  --ease-linear: linear; /* Constant-rate motion only: progress bars, the hold-to-confirm fill, marquees. */
+  --duration-press: 100ms; /* Button press translateY and shadow removal; icon press feedback. */
+  --duration-toggle: 150ms; /* Badge, tab and small state colour or border changes; input focus ring. */
+  --duration-popover: 180ms; /* Tooltips, dropdowns, small popovers. */
+  --duration-card: 200ms; /* Card hover lift, selected-border change. */
+  --duration-sheet: 300ms; /* Modals, drawers, bottom sheets, toasts. */
+  --duration-trail: 450ms; /* GeometricTrail node settle and segment draw-on when a step completes. */
+  --stagger-step: 60ms; /* Delay between list, card-grid or trail-node entrances (30-80ms band; never on items the user opens many times a day). */
+  --font-display: "Montserrat", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Rubik", "Segoe UI", system-ui, sans-serif;
+  --text-display-xl: 800 56px/1.05 var(--font-display); /* Hero shout on desktop landing pages. */
+  --text-display-l: 800 44px/1.08 var(--font-display); /* Section shout, marketing. */
+  --text-headline-h1: 800 32px/1.15 var(--font-display); /* Page titles. */
+  --text-headline-h1-mobile: 800 28px/1.15 var(--font-display); /* Page titles under the mobile breakpoint. */
+  --text-headline-h2: 700 24px/1.2 var(--font-display); /* Section headings. */
+  --text-headline-h3: 700 19px/1.3 var(--font-body); /* Card and list headings (Rubik). */
+  --text-body-lg: 500 17px/1.5 var(--font-body); /* Lead paragraphs. */
+  --text-body-md: 500 15px/1.5 var(--font-body); /* Default body and UI copy; 15px is the minimum body size. */
+  --text-caption: 500 13px/1.4 var(--font-body); /* Helper text, metadata, input hints. */
+  --text-overline: 700 12px/1.2 var(--font-body); /* Category tags (lowercase in pills) and eyebrow labels (uppercase); 0.05em tracking. */
+  --text-button: 700 15px/1 var(--font-body); /* Button labels; set uppercase. */
+}
+.display-xl {
+  font-family: var(--font-display);
+  font-size: 56px;
+  line-height: 1.05;
+  font-weight: 800;
+  letter-spacing: 0;
+}
+.display-l {
+  font-family: var(--font-display);
+  font-size: 44px;
+  line-height: 1.08;
+  font-weight: 800;
+  letter-spacing: 0;
+}
+.headline-h1 {
+  font-family: var(--font-display);
+  font-size: 32px;
+  line-height: 1.15;
+  font-weight: 800;
+  letter-spacing: 0;
+}
+.headline-h1-mobile {
+  font-family: var(--font-display);
+  font-size: 28px;
+  line-height: 1.15;
+  font-weight: 800;
+  letter-spacing: 0;
+}
+.headline-h2 {
+  font-family: var(--font-display);
+  font-size: 24px;
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.headline-h3 {
+  font-family: var(--font-body);
+  font-size: 19px;
+  line-height: 1.3;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.body-lg {
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.5;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.body-md {
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.5;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.caption {
+  font-family: var(--font-body);
+  font-size: 13px;
+  line-height: 1.4;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.overline {
+  font-family: var(--font-body);
+  font-size: 12px;
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+.button {
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1;
+  font-weight: 700;
+  letter-spacing: 0;
+}
